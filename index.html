@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#174e61">
+<meta name="description" content="ToDoを達成して魚を育てる小さな水族館ゲーム">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>AQUA LIFE</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;color:#173b49;background:#eef7f5}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{border:0;border-radius:12px;padding:10px 13px;font-weight:700;cursor:pointer}.app{max-width:760px;margin:auto;padding:16px 14px 36px}.top{display:flex;justify-content:space-between;align-items:center;margin:5px 0 15px}.brand{font-size:22px;font-weight:900;letter-spacing:3px}.sub{font-size:11px;color:#66818a}.wallet{background:white;border:1px solid #d7e8e5;border-radius:20px;padding:8px 11px;font-size:13px}.tabs{display:flex;gap:6px;margin-bottom:13px}.tab{flex:1;background:#dcebe8;color:#315864;font-size:12px;padding:11px 3px}.tab.active,.primary{background:#247e83;color:white}.panel{background:white;border:1px solid #dcebe8;border-radius:17px;padding:14px;margin-bottom:12px;box-shadow:0 3px 12px #245b6010}.hidden{display:none!important}.muted{color:#789097;font-size:12px}.tank{height:290px;border-radius:15px;overflow:hidden;position:relative;background:linear-gradient(#91d8df,#379bab 65%,#15566d);box-shadow:inset 0 -30px 0 #d4c18c;touch-action:none}.tank:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 15% 12%,#ffffff88,transparent 28%)}.fish{position:absolute;font-size:37px;z-index:2;animation:swim 6s ease-in-out infinite alternate;filter:drop-shadow(1px 3px 2px #16485c55);pointer-events:none}@keyframes swim{0%{transform:translate(-8px,0)}50%{transform:translate(18px,-12px)}100%{transform:translate(-3px,10px)}}.placed-decor{position:absolute;font-size:32px;z-index:1;cursor:grab;user-select:none;transform:translate(-50%,-50%);filter:drop-shadow(1px 2px 2px #16485c55)}.plant{position:absolute;bottom:14px;font-size:36px;z-index:3;pointer-events:none}.bubble{position:absolute;bottom:-10px;border:1px solid #ffffffbb;border-radius:50%;width:7px;height:7px;animation:rise 6s linear infinite;pointer-events:none}@keyframes rise{to{transform:translateY(-320px);opacity:0}}.row{display:flex;gap:8px;align-items:center}.grow{flex:1;min-width:0}.field{width:100%;min-width:0;border:1px solid #d7e5e3;border-radius:10px;padding:11px;background:#f8fbfa;color:#173b49}.soft{background:#e8f2f0;color:#315864}.task,.fishcard{background:#f4f9f8;border:1px solid #e0ece9;border-radius:12px;padding:10px}.task{display:flex;align-items:center;gap:8px}.taskname{font-size:13px;overflow-wrap:anywhere}.taskname.done{text-decoration:line-through;color:#91a4a5}.task-actions{display:flex;gap:5px;flex-wrap:wrap}.task-status{font-size:11px;color:#789097}.task.expired{opacity:.72}.date-field{max-width:100%;min-width:0}.modal-backdrop{position:fixed;inset:0;background:#123b49aa;display:flex;align-items:center;justify-content:center;padding:18px;z-index:20}.modal{width:min(100%,420px);background:white;border-radius:18px;padding:18px;box-shadow:0 8px 30px #0003;max-height:85vh;overflow-y:auto}.modal h3{margin:0 0 14px}.modal label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}.modal-actions{display:flex;gap:8px;margin-top:16px}.modal-actions button{flex:1}.meter{height:7px;background:#dfebe8;border-radius:9px;overflow:hidden}.meter span{display:block;height:100%;background:#4db39b}.tag{font-size:11px;border-radius:20px;padding:4px 8px;background:#e9f2ef}.fishgrid,.itemgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fishcard{font-size:12px}.fishbig{font-size:27px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#174e61;color:white;padding:12px 17px;border-radius:13px;font-size:13px;box-shadow:0 4px 18px #0003;z-index:10;max-width:90vw;text-align:center}.center{text-align:center}.capsule{font-size:68px;margin:20px;animation:bob 1.4s ease-in-out infinite alternate}@keyframes bob{to{transform:rotate(9deg) scale(1.06)}}.footer{text-align:center;color:#8aa0a2;font-size:10px;margin-top:15px}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div><div class="brand">AQUA LIFE</div><div class="sub">YOUR LITTLE UNDERWATER WORLD</div></div><div class="wallet">🪙 <b id="coins">0</b>　🥣 <b id="foodtotal">0</b></div></header>
+<nav class="tabs"><button class="tab active" data-tab="tank">🐠 水槽</button><button class="tab" data-tab="decor">🪸 装飾</button><button class="tab" data-tab="todo">📝 ToDo</button><button class="tab" data-tab="gacha">🎁 ガチャ</button><button class="tab" data-tab="book">📖 図鑑</button></nav>
+<section id="page-tank">
+ <div class="row" style="justify-content:space-between;margin:5px 2px 10px"><b>MY AQUARIUM</b><span class="tag" id="level">LEVEL 1</span></div>
+ <div class="tank" id="tank"><span style="position:absolute;top:12px;left:13px;color:white;font-size:12px;font-weight:700;text-shadow:0 1px 4px #245;pointer-events:none">Little Ocean</span><div id="swimmers"></div><div id="tankdecors"></div><div class="plant" style="left:5%">🌿</div><div class="plant" style="left:84%">🌱</div></div>
+ <div class="row" style="justify-content:space-between;margin:9px 2px 12px"><b id="fishcount">🐟 魚 0匹</b><span class="muted">魚を選んでエサをあげよう</span></div>
+ <div class="panel"><b>🐠 お魚のお世話</b><div id="fishlist" class="fishgrid" style="margin-top:10px"></div><p id="nofish" class="muted center">まだ魚がいないよ。ガチャで仲間を迎えよう！</p></div>
+ <div class="panel"><b>🥣 エサのストック</b><div id="foodstock" class="row" style="flex-wrap:wrap;margin-top:10px"></div></div>
+</section>
+<section id="page-decor" class="hidden">
+ <div class="panel"><b>🪸 装飾の管理</b><p class="muted">ガチャで手に入れた装飾を水槽に配置・片付けできます。</p></div>
+ <div class="panel"><b>所持している装飾</b><div id="decorlist" class="itemgrid" style="margin-top:10px"></div><p id="nodecor" class="muted center hidden">まだ装飾を持っていないよ。ガチャを回そう！</p></div>
+</section>
+<section id="page-todo" class="hidden">
+ <div class="panel"><b>今日のToDoリスト</b><p class="muted">タスクを達成するとエサを1個獲得！</p>
+  <div class="row"><input id="taskinput" class="field grow" maxlength="60" placeholder="例：数学の問題を解く"><button id="add" class="primary">追加</button></div>
+  <div class="row" style="margin-top:8px"><select id="tasktype" class="field"><option>勉強</option><option>生活</option><option>その他</option></select><span class="tag">達成報酬：エサ1個</span></div>
+  <label for="taskdeadline" class="muted" style="display:block;margin-top:10px">期限（任意）</label><input id="taskdeadline" class="field date-field" type="date"><p class="muted">期限を過ぎたタスクはエサを獲得できませんが、達成数はカウントされます。</p>
+ </div>
+ <div class="panel"><div class="row" style="justify-content:space-between"><b>やること</b><span id="progress" class="muted">0 / 0 達成</span></div><div class="meter" style="margin:10px 0"><span id="bar" style="width:0"></span></div><div id="tasks" style="display:grid;gap:8px"></div></div>
+ <div class="panel">
+  <div class="row" style="justify-content:space-between">
+   <div><b>累計達成数</b><div class="muted">5件達成ごとにガチャコイン1枚</div></div>
+   <div class="row"><b style="font-size:20px">🏆 <span id="total">0</span></b><button id="open-history" class="soft" style="font-size:12px;padding:7px 10px">📜 履歴</button></div>
+  </div>
+ </div>
+</section>
+<section id="page-gacha" class="hidden">
+ <div class="panel center"><b style="font-size:19px">🎁 AQUA GACHA</b><p class="muted">新しい仲間とアイテムを手に入れよう</p><div class="capsule">🎁</div><b>1回 ＝ 🪙 1コイン</b><p class="muted">魚 60% ・ 水槽アイテム 40%</p><button id="pull" class="primary" style="width:100%;margin-top:8px">ガチャを回す！</button><p class="muted">所持コイン：<b id="gachacoin">0</b></p></div>
+ <div id="prize" class="panel center hidden"><div class="muted">GET!</div><div id="prizeemoji" style="font-size:55px;margin:8px"></div><b id="prizename" style="font-size:18px"></b><p id="prizedesc" class="muted"></p></div>
+</section>
+<section id="page-book" class="hidden"><div class="panel"><b>🐠 お魚図鑑</b><div id="fishbook" class="itemgrid" style="margin-top:10px"></div></div><div class="panel"><b>🪸 デコレーション図鑑</b><div id="decorbook" class="itemgrid" style="margin-top:10px"></div></div></section>
+<div class="footer">AQUA LIFE · あなたの小さな水族館</div>
+</div><div id="toast" class="toast hidden"></div>
+<div id="editmodal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-title"><div class="modal"><h3 id="edit-title">タスクを編集</h3><label for="editname">タスク名</label><input id="editname" class="field" maxlength="60"><label for="edittype">種類</label><select id="edittype" class="field"><option>勉強</option><option>生活</option><option>その他</option></select><label for="editdeadline">期限（任意）</label><input id="editdeadline" class="field date-field" type="date"><p class="muted">期限の日の23:59までは達成できます。</p><div class="modal-actions"><button id="cancel-edit" class="soft">キャンセル</button><button id="save-edit" class="primary">保存</button></div></div></div>
+<div id="historymodal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="history-title"><div class="modal"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 id="history-title" style="margin:0">📜 達成したタスクの履歴</h3><button id="close-history" class="soft" style="padding:6px 10px">×</button></div><div id="historylist" style="display:grid;gap:8px;max-height:55vh;overflow-y:auto"></div><div class="modal-actions"><button id="close-history-btn" class="primary">閉じる</button></div></div></div>
+<script src="game.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error))}</script>
+</body></html>
